@@ -11,9 +11,9 @@ import re
 import hashlib
 from datetime import datetime
 from typing import Dict, Any, List, Tuple, Optional
-from backend.contract_specs import CONTRACT_SPECS, SUPPORTED_SYMBOLS
-from backend.normalization import default_engine, weight_engine
-from backend.database import get_db_connection
+from contract_specs import CONTRACT_SPECS, SUPPORTED_SYMBOLS
+from normalization import default_engine, weight_engine
+from database import get_db_connection
 
 
 MONTH_MAP = {

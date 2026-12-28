@@ -15,7 +15,7 @@ Also supports the Challenge Baseline Convention mode:
   GOLDPETAL: P * 0.999 (when quoted on a standardized 10g basis)
 """
 from typing import Dict, Any, Optional
-from backend.contract_specs import CONTRACT_SPECS
+from contract_specs import CONTRACT_SPECS
 
 class NormalizationEngine:
     def __init__(self, mode: str = "physical_weight"):

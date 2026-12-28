@@ -26,11 +26,11 @@ import os
 import tempfile
 from datetime import datetime
 
-from backend.contract_specs import CONTRACT_SPECS
-from backend.normalization import NormalizationEngine, default_engine, weight_engine
-from backend.data_ingestion import parse_compact_expiry, parse_trade_date, BhavcopyIngestionService
-from backend.database import init_db, get_db_connection
-from backend.analytics import AnalyticsEngine
+from contract_specs import CONTRACT_SPECS
+from normalization import NormalizationEngine, default_engine, weight_engine
+from data_ingestion import parse_compact_expiry, parse_trade_date, BhavcopyIngestionService
+from database import init_db, get_db_connection
+from analytics import AnalyticsEngine
 
 class TestContractSpecsAndNormalization(unittest.TestCase):
     def test_contract_specifications_completeness(self):

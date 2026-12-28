@@ -29,22 +29,22 @@ The platform uses a Node/Express proxy server paired with a Python Flask backend
 The project contains the React/Vite frontend, the Express proxy server (`server.ts`), the Python Flask backend (`backend/app.py`), configuration files (`package.json`, `tsconfig.json`, `vite.config.ts`, `requirements.txt`), and environment templates required to run the Commodity Derivatives Intelligence application.
 
 ## Installation
-1. **Install Python**
+1. **Install Python** : 
 Install Python 3.12 (or 3.10+) and verify that Python is available.
 python --version
 
-2. **Open the project folder**
+2. **Open the project folder** : 
 Open the Commodity Derivatives Intelligence project folder in Visual Studio Code.
 
-3. **Install dependencies**
+3. **Install dependencies** : 
 Run these commands in the terminal:
 npm install
 py -3.12 -m pip install -r requirements.txt
 
-4. **Run the application**
+4. **Run the application** :
 npm run dev
 
-5. **Open the website**
+5. **Open the website** :
 
 
 ## How to Use

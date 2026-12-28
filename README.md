@@ -56,7 +56,7 @@ https://commodity-derivatives-intelligence.onrender.com
 5. Select two contracts (e.g., `GOLDM` and `GOLDTEN`) to run a side-by-side comparison.
 6. Adjust the rolling window and normalization mode (`physical_weight`) to inspect relative price movements.
 7. Explore the price history and charts displayed on the dashboard.
-8. Use the data management workflow to take a bulk copy of the dataset, investigate anomalies or missing values, and validate the records before relying on them for analysis.
+8. Use the data management workflow to take a bhavcopy of the dataset, investigate anomalies or missing values, and validate the records before relying on them for analysis.
 
 ## Important Notes
 - Keep the terminal running while using the application (`Ctrl + C` stops both servers).

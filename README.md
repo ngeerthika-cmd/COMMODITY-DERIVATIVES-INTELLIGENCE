@@ -45,8 +45,7 @@ py -3.12 -m pip install -r requirements.txt
 npm run dev
 
 5. **Open the website**
-https://commodity-derivatives-intelligence.onrender.com
-*(For local testing: http://localhost:3000)*
+
 
 ## How to Use
 1. Start the Commodity Derivatives Intelligence application using `npm run dev`.
@@ -64,7 +63,7 @@ https://commodity-derivatives-intelligence.onrender.com
 - Ensure `server.ts` spawns `"python"` (instead of `"python3"`) when running on Windows.
 - Never upload `.env`, `GEMINI_API_KEY`, passwords, or sensitive credentials to a public repository.
 - Both Node.js and Python dependencies must be installed before starting the application.
-- For production deployment on platforms like Render, configure both the Node build/start flow and the Python Flask service (or containerize them together) and set `GEMINI_API_KEY` and `APP_URL` in Environment Variables.
+- For production deployment on platforms like Render, configure both the Node build/start flow and the Python Flask service (or containerize them together) and set `API_KEY` and `APP_URL` in Environment Variables.
 
 ## Project Details
 - Project Name: Commodity Derivatives Intelligence

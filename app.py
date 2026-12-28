@@ -41,6 +41,22 @@ def add_cors_headers(response):
     response.headers["Access-Control-Allow-Headers"] = "Content-Type,Authorization"
     response.headers["Access-Control-Allow-Methods"] = "GET,PUT,POST,DELETE,OPTIONS"
     return response
+@app.route("/", methods=["GET"])
+def root_index():
+    return jsonify({
+        "status": "ok",
+        "service": "Commodity Derivatives Intelligence API",
+        "endpoints": [
+            "/api/health",
+            "/api/contracts",
+            "/api/data/status",
+            "/api/prices",
+            "/api/comparison",
+            "/api/term-structure",
+            "/api/signals",
+            "/api/backtest/results"
+        ]
+    })
 
 # 1. Health
 @app.route("/api/health", methods=["GET"])

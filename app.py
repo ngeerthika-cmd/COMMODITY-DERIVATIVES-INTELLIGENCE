@@ -21,12 +21,12 @@ import csv
 import io
 from datetime import datetime
 from flask import Flask, request, jsonify, make_response
-from backend.contract_specs import CONTRACT_SPECS
-from backend.normalization import default_engine, weight_engine
-from backend.database import get_db_connection, init_db
-from backend.data_ingestion import BhavcopyIngestionService
-from backend.analytics import AnalyticsEngine
-from backend.seed_data import seed_sample_data
+from contract_specs import CONTRACT_SPECS
+from normalization import default_engine, weight_engine
+from database import get_db_connection, init_db
+from data_ingestion import BhavcopyIngestionService
+from analytics import AnalyticsEngine
+from seed_data import seed_sample_data
 
 app = Flask(__name__)
 

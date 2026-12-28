@@ -13,9 +13,9 @@ import math
 import json
 from datetime import datetime
 from typing import Dict, Any, List, Optional, Tuple
-from backend.contract_specs import CONTRACT_SPECS
-from backend.normalization import default_engine, weight_engine
-from backend.database import get_db_connection
+from contract_specs import CONTRACT_SPECS
+from normalization import default_engine, weight_engine
+from database import get_db_connection
 
 
 def calculate_mean(values: List[float]) -> float:

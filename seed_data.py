@@ -18,9 +18,9 @@ import os
 import csv
 import math
 from datetime import datetime, timedelta
-from backend.contract_specs import CONTRACT_SPECS
-from backend.database import init_db
-from backend.data_ingestion import BhavcopyIngestionService
+from contract_specs import CONTRACT_SPECS
+from database import init_db
+from data_ingestion import BhavcopyIngestionService
 
 # MCX trading holidays (verified against exchange calendar)
 MCX_HOLIDAYS = {

@@ -8,7 +8,7 @@ import os
 import json
 from typing import Dict, Any, List, Optional
 from datetime import datetime
-from backend.contract_specs import CONTRACT_SPECS
+from contract_specs import CONTRACT_SPECS
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "commodity_intelligence.db")
 

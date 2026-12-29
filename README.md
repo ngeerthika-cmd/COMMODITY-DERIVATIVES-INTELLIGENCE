@@ -45,7 +45,8 @@ py -3.12 -m pip install -r requirements.txt
 npm run dev
 
 5. **Open the website** :
-http://localhost:3000/
+https://commodity-derivatives-intelligence.onrender.com
+
 
 ## How to Use
 1. Start the Commodity Derivatives Intelligence application using `npm run dev`.

@@ -19,14 +19,17 @@ import os
 import json
 import csv
 import io
+from pathlib import Path
 from datetime import datetime
-from flask import Flask, request, jsonify, make_response
+from flask import Flask, request, jsonify, make_response, send_from_directory
 from contract_specs import CONTRACT_SPECS
 from normalization import default_engine, weight_engine
 from database import get_db_connection, init_db
 from data_ingestion import BhavcopyIngestionService
 from analytics import AnalyticsEngine
 from seed_data import seed_sample_data
+
+DIST_DIR = Path(__file__).resolve().parent / "dist"
 
 app = Flask(__name__)
 
@@ -41,8 +44,9 @@ def add_cors_headers(response):
     response.headers["Access-Control-Allow-Headers"] = "Content-Type,Authorization"
     response.headers["Access-Control-Allow-Methods"] = "GET,PUT,POST,DELETE,OPTIONS"
     return response
-@app.route("/", methods=["GET"])
-def root_index():
+
+@app.route("/api/info", methods=["GET"])
+def api_info():
     return jsonify({
         "status": "ok",
         "service": "Commodity Derivatives Intelligence API",
@@ -389,6 +393,31 @@ def export_report():
     response.headers["Content-Disposition"] = f"attachment; filename={filename}.csv"
     response.headers["Content-Type"] = "text/csv"
     return response
+
+# Serve React SPA (must stay after all /api/* routes)
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def serve_frontend(path):
+    target = DIST_DIR / path
+    if path and target.exists() and target.is_file():
+        return send_from_directory(DIST_DIR, path)
+    index_file = DIST_DIR / "index.html"
+    if index_file.exists():
+        return send_from_directory(DIST_DIR, "index.html")
+    return jsonify({
+        "status": "ok",
+        "service": "Commodity Derivatives Intelligence API",
+        "endpoints": [
+            "/api/health",
+            "/api/contracts",
+            "/api/data/status",
+            "/api/prices",
+            "/api/comparison",
+            "/api/term-structure",
+            "/api/signals",
+            "/api/backtest/results"
+        ]
+    })
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5001))
